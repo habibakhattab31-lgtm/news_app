@@ -39,6 +39,7 @@ class _search_screenState extends State<search_screen> {
                }),
          ),
           SizedBox(
+
             height: 20,
           ),
           BlocBuilder<SearchCubit, SearchState>(
