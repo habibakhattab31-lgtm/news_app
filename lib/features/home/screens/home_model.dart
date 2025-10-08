@@ -33,7 +33,7 @@ class articleModel{
     required this.content});
   factory articleModel.fromjson(Map<String,dynamic>json){
     return articleModel(
-        author: json['auther'],
+        author: json['author'],
         title: json['title'],
         description: json['description'],
         url:json['url'] ,

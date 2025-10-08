@@ -6,6 +6,7 @@ import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:news_app/core/app_colors.dart';
 import 'package:news_app/features/home/screens/home_model.dart';
+import 'package:news_app/features/home/screens/news_details_screen.dart';
 import 'cubit/home_cubit.dart';
 
 
@@ -27,6 +28,7 @@ class _home_screenState extends State<home_screen> {
   @override
 
   Widget build(BuildContext context) {
+    final String title;
 
     final size=MediaQuery.sizeOf(context);
 
@@ -87,7 +89,14 @@ class _home_screenState extends State<home_screen> {
                                 child: Column(
                                   crossAxisAlignment: CrossAxisAlignment.start,
                                   children: [
-                                    Text(state.HomeModel.articles[index].title??'',style: TextStyle(fontSize: 20.sp),),
+                                    InkWell(
+                                      onTap: (){
+                                        Navigator.push(context, MaterialPageRoute(builder: (context)=>news_details(Article: state.HomeModel.articles[index])));
+                                      },
+                                      child: Text(state.HomeModel.articles[index].title??''
+                                        ,style: TextStyle(fontSize: 20.sp),
+                                      ),
+                                    ),
                                     SizedBox(height: 10,),
                                     Text(state.HomeModel.articles[index].author??'',style: TextStyle(fontSize: 20,color: Colors.deepPurple),)
                                   ],
